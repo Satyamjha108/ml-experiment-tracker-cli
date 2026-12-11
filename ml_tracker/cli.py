@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Annotated
 
 import pandas as pd
 import typer
@@ -15,10 +16,10 @@ app = typer.Typer(help="Automated tabular ML experiment runner & Markdown report
 
 @app.command()
 def compare(
-    csv_path: Path | None = typer.Option(None, "--csv", help="Path to input CSV dataset."),
-    target: str = typer.Option("target", "--target", help="Target column name."),
-    out_dir: Path = typer.Option(Path("reports"), "--out-dir", help="Output directory."),
-    cv_folds: int = typer.Option(3, "--cv-folds", min=2, max=10),
+    csv_path: Annotated[Path | None, typer.Option("--csv", help="Path to input CSV dataset.")] = None,
+    target: Annotated[str, typer.Option("--target", help="Target column name.")] = "target",
+    out_dir: Annotated[Path, typer.Option("--out-dir", help="Output directory.")] = Path("reports"),
+    cv_folds: Annotated[int, typer.Option("--cv-folds", min=2, max=10)] = 3,
 ) -> None:
     """Run baseline model comparison and generate a Markdown + chart report."""
     df = pd.read_csv(csv_path) if csv_path is not None else build_synthetic_dataset()
