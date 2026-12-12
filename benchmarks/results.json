@@ -1,0 +1,36 @@
+{
+  "dataset_rows": 400,
+  "total_latency_ms": 5383.48,
+  "peak_memory_mb": 3.657,
+  "models": [
+    {
+      "name": "RandomForest",
+      "cv_roc_auc": 0.8889,
+      "test_roc_auc": 0.958,
+      "test_pr_auc": 0.9718,
+      "best_params": {
+        "model__max_depth": 8,
+        "model__n_estimators": 80
+      }
+    },
+    {
+      "name": "GradientBoosting",
+      "cv_roc_auc": 0.8776,
+      "test_roc_auc": 0.9324,
+      "test_pr_auc": 0.9282,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__n_estimators": 80
+      }
+    },
+    {
+      "name": "LogisticRegression",
+      "cv_roc_auc": 0.8321,
+      "test_roc_auc": 0.91,
+      "test_pr_auc": 0.921,
+      "best_params": {
+        "model__C": 0.1
+      }
+    }
+  ]
+}

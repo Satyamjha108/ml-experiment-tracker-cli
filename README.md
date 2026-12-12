@@ -49,3 +49,26 @@ pytest -v
 ---
 
 Crafted by **Satyam Kumar** ([@Satyamjha108](https://github.com/Satyamjha108)) · Released under the MIT License.
+
+---
+
+## Visual Architecture & Reproducible Benchmarks
+
+
+## Architecture Flow
+
+```mermaid
+flowchart LR
+    A[Tabular CSV / Synthetic] --> B[ColumnTransformer Preprocess]
+    B --> C[StratifiedKFold + GridSearchCV]
+    C --> D[LR · RandomForest · GradientBoosting]
+    D --> E[ROC-PR Curves + Markdown Report]
+```
+
+![Architecture Diagram](assets/architecture.svg)
+
+![Benchmark Output](assets/demo_output.svg)
+
+```bash
+python scripts/benchmark.py   # regenerates benchmarks/results.json
+```
